@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GNS Teknoloji: Web ve mobil yazılım, ERP/SaaS, PCB, gömülü sistemler ve yapay zeka çözümleri.">
+    <title>gnstechs (GNS Teknoloji) | Geleceği Tasarlıyoruz</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0B1220',
+                            900: '#0F172A',
+                            800: '#16223B',
+                            700: '#1E2F52',
+                        },
+                        brand: {
+                            400: '#60A5FA',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-grid {
+            background-image:
+                linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.24), transparent 46%),
+                        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.14), transparent 42%);
+        }
+        .tab-fade {
+            animation: fadeIn 0.26s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        html, body {
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Animasyonlu Yüzen WhatsApp Butonu */
+        @keyframes waPulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            70%, 100% {
+                transform: scale(1.45);
+                opacity: 0;
+            }
+        }
+        @keyframes waShimmer {
+            0% {
+                transform: translateX(-120%) skewX(-20deg);
+            }
+            100% {
+                transform: translateX(220%) skewX(-20deg);
+            }
+        }
+        .wa-fab {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px -6px rgba(16, 185, 129, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .wa-fab:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 18px 36px -6px rgba(16, 185, 129, 0.7), 0 0 20px rgba(52, 211, 153, 0.45);
+        }
+        .wa-fab::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: waShimmer 3.2s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .wa-pulse-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid rgba(16, 185, 129, 0.75);
+            animation: waPulseRing 2.1s infinite cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+    
+        html[dir="rtl"] body { direction: rtl; }
+        html[dir="rtl"] .wa-fab-wrap { right: auto; left: 1.25rem; }
+        html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select { text-align: right; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-blue-500/20 selection:text-blue-900">
+
+    <!-- 1. Üst Yardımcı Bar -->
+    <div class="bg-navy-950 text-slate-300 text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>GNS Teknoloji • Yazılım, Mobil, PCB &amp; Gömülü Sistemler</span>
+                </span>
+            </div>
+            <div class="hidden sm:flex items-center gap-5">
+                <a href="mailto:info@gnstechs.com" class="hover:text-white transition-colors font-medium">info@gnstechs.com</a>
+                <a href="#teknoloji-yigini" class="hover:text-white transition-colors">Teknolojiler</a>
+                <a href="#iletisim" class="hover:text-white transition-colors">Teklif Al</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yapışkan Header -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
+                </div>
+                <div class="leading-none">
+                    <span class="text-white font-extrabold text-xl tracking-tight">gns<span class="text-sky-400">techs</span></span>
+                    <span class="block text-[10px] text-slate-400 tracking-widest uppercase mt-0.5">Geleceği Tasarlıyoruz</span>
+                </div>
+            </a>
+
+            <!-- Masaüstü Menü -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+                <a href="#cozumler" class="hover:text-sky-400 transition-colors">Çözümler</a>
+                <a href="#teknoloji-yigini" class="hover:text-sky-400 transition-colors" data-i18n="footer_stack">Teknoloji Yığını</a>
+                <a href="#sektorler" class="hover:text-sky-400 transition-colors">Sektörler</a>
+                <a href="#surec" class="hover:text-sky-400 transition-colors">Süreç</a>
+                <a href="#karsilastirma" class="hover:text-sky-400 transition-colors">Neden gnstechs?</a>
+            </nav>
+
+            <!-- Sağ Aksiyon -->
+            <div class="hidden lg:flex items-center gap-3">
+                <div class="relative">
+                    <label for="langSelectDesktop" class="sr-only">Dil Seçimi</label>
+                    <select id="langSelectDesktop"
+                            aria-label="Dil Seçimi"
+                            class="min-h-[40px] px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400/50 cursor-pointer">
+                        <option value="tr" class="bg-navy-900 text-white">TR</option>
+                        <option value="en" class="bg-navy-900 text-white">EN</option>
+                        <option value="ar" class="bg-navy-900 text-white">AR</option>
+                        <option value="ru" class="bg-navy-900 text-white">RU</option>
+                        <option value="es" class="bg-navy-900 text-white">ES</option>
+                        <option value="de" class="bg-navy-900 text-white">DE</option>
+                        <option value="fr" class="bg-navy-900 text-white">FR</option>
+                    </select>
+                </div>
+                <a href="#iletisim" data-i18n="nav_cta" class="px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                    Uzmanla Görüş
+                </a>
+            </div>
+
+            <!-- Mobil Hamburger -->
+            <div class="flex lg:hidden items-center gap-2">
+                <label for="langSelectMobile" class="sr-only">Dil Seçimi</label>
+                <select id="langSelectMobile"
+                        aria-label="Dil Seçimi"
+                        class="min-h-[40px] px-2.5 py-2 rounded-lg bg-white/5 border border-white/15 text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+                    <option value="tr" class="bg-navy-900 text-white">TR</option>
+                    <option value="en" class="bg-navy-900 text-white">EN</option>
+                    <option value="ar" class="bg-navy-900 text-white">AR</option>
+                    <option value="ru" class="bg-navy-900 text-white">RU</option>
+                    <option value="es" class="bg-navy-900 text-white">ES</option>
+                    <option value="de" class="bg-navy-900 text-white">DE</option>
+                    <option value="fr" class="bg-navy-900 text-white">FR</option>
+                </select>
+                <button id="mobileMenuBtn" aria-label="Menüyü aç" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menü Paneli -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-4 py-4 space-y-1.5">
+            <a href="#cozumler" data-i18n="nav_solutions" class="flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Çözümler</a>
+            <a href="#teknoloji-yigini" data-i18n="nav_stack" class="flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Teknoloji Yığını</a>
+            <a href="#sektorler" data-i18n="nav_sectors" class="flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Sektörler</a>
+            <a href="#surec" data-i18n="nav_process" class="flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Süreç</a>
+            <a href="#karsilastirma" data-i18n="nav_why" class="flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 text-sm font-medium">Neden gnstechs?</a>
+            <div class="pt-2 border-t border-white/10">
+                <a href="#iletisim" data-i18n="nav_cta" class="flex items-center justify-center min-h-[44px] w-full text-center px-4 py-3 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold">
+                    Uzmanla Görüş
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Tam Ekran Hero Bölümü -->
+    <section class="relative bg-navy-950 text-white overflow-hidden">
+        <div class="absolute inset-0 hero-grid opacity-80"></div>
+        <div class="absolute inset-0 hero-glow"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 lg:pt-24 lg:pb-22">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol İçerik -->
+                <div class="lg:col-span-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-sky-300 text-xs font-semibold mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Multidisipliner Teknoloji &amp; Mühendislik Girişimi
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+                        Geleceği Tasarlıyoruz: <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-emerald-400">Yazılımdan Donanıma</span> Uçtan Uca Teknoloji
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Her ölçekteki işletme için ölçeklenebilir <strong class="text-white font-semibold">web, mobil (iOS/Android), ERP &amp; SaaS yazılımları</strong> geliştiriyor; çok katlı <strong class="text-white font-semibold">PCB devre kartı tasarımı, gömülü sistemler</strong> ve <strong class="text-white font-semibold">yapay zeka danışmanlığı</strong> ile fikirden üretime anahtar teslim çözümler sunuyoruz.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+                        <a href="#iletisim" data-i18n="hero_cta_primary" class="inline-flex items-center justify-center min-h-[44px] gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-xl shadow-blue-600/25 transition-all">
+                            Ücretsiz Danışmanlık Al
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#teknoloji-yigini" data-i18n="hero_cta_secondary" class="inline-flex items-center justify-center min-h-[44px] gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold transition-all">
+                            Teknoloji Yığınımız
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Profesyonel Görsel Kolajı -->
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-navy-900">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Yazilim+Gelistirme';"
+                                     alt="Modern yazılım geliştirme ve kodlama ortamı"
+                                     class="w-full h-44 sm:h-52 object-cover">
+                            </div>
+                            <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-navy-900 p-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-400">Sistem Sürekliliği</p>
+                                    <p class="text-lg font-extrabold text-white">%99.9 Uptime</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">7/24 Aktif</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-6">
+                            <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-navy-900 p-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-400">Donanım &amp; Yazılım</p>
+                                    <p class="text-lg font-extrabold text-sky-400">Tam Entegrasyon</p>
+                                </div>
+                                <div class="w-9 h-9 rounded-lg bg-blue-500/20 text-sky-400 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-navy-900">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/10b981?text=PCB+%26+Elektronik';"
+                                     alt="Çok katlı PCB devre kartı ve elektronik donanım"
+                                     class="w-full h-44 sm:h-52 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Güven Rozetleri Şeridi -->
+            <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3 text-slate-300">
+                    <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-sky-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-white">İyi Performans &amp; Hız</p>
+                        <p class="text-xs text-slate-400">Anlık Veri Senkronizasyonu</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                    <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-white">Yüksek Siber Güvenlik</p>
+                        <p class="text-xs text-slate-400">Şifreli &amp; Güvenli Mimari</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                    <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-sky-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-white">7/24 Online Destek</p>
+                        <p class="text-xs text-slate-400">Kesintisiz Teknik Operasyon</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 text-slate-300">
+                    <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-white">Uzun Yıllar Garanti</p>
+                        <p class="text-xs text-slate-400">Hassas &amp; Minimalist Tasarım</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Ana Çözümler & Hizmetler (Görselli 4'lü Grid) -->
+    <section id="cozumler" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span data-i18n="solutions_label" class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Çözümlerimiz</span>
+                <h2 data-i18n="solutions_title" class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                    Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri
+                </h2>
+                <p data-i18n="solutions_desc" class="mt-3 text-slate-600 text-lg">
+                    gnstechs olarak yazılım mühendisliği, mobil uygulama geliştirme, elektronik donanım tasarımı ve yapay zeka danışmanlığını tek çatı altında sunuyoruz.
+                </p>
+            </div>
+
+            <div class="mt-12 grid md:grid-cols-2 gap-8">
+                <!-- Kart 1: Yazılım Geliştirme, ERP & SaaS -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/1e293b/60a5fa?text=ERP+%26+SaaS+Yazilim';"
+                             alt="Web yazılım, ERP ve SaaS dashboard arayüzü"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-100 text-blue-700 text-xs font-semibold">Web • ERP • SaaS</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Yazılım Hizmetleri &amp; Kurumsal Sistemler</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API &amp; bulut entegrasyonları geliştiriyoruz.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> React / Next.js / Vue</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Node.js / Python / .NET</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> PostgreSQL / Redis</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Docker / Cloud CI-CD</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Kart 2: Mobil Uygulama (iOS & Android) -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/1e293b/38bdf8?text=iOS+%26+Android+Mobil';"
+                             alt="iOS ve Android mobil uygulama geliştirme"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-700 text-xs font-semibold">iOS &amp; Android</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Mobil Uygulama Tasarımı &amp; Geliştirme</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Flutter &amp; React Native</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Swift &amp; Kotlin (Native)</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Biyometrik Güvenlik</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> App Store &amp; Play ASO</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Kart 3: Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden bg-navy-900">
+                        <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/10b981?text=PCB+%26+Gomulu+Sistemler';"
+                             alt="Elektronik cihaz tasarımı, PCB devre kartı ve mikroçip mühendisliği"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-semibold">Donanım • PCB • IoT</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Elektronik Cihaz Tasarımı, PCB &amp; Gömülü Yazılım</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Embedded C/C++ &amp; RTOS</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> STM32 / ESP32 / ARM</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> MQTT / BLE / LoRaWAN</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Özel Renkli Üretim</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Kart 4: Yapay Zeka & Teknoloji Danışmanlığı -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/1e293b/a78bfa?text=Yapay+Zeka+%26+Danismanlik';"
+                             alt="Yapay zeka danışmanlığı ve veri analitiği"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-semibold">AI • Veri • Strateji</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Yapay Zeka &amp; Teknoloji Danışmanlığı</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> LLM &amp; Otomasyon</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Görüntü İşleme (CV)</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Mimari Danışmanlık</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> 7/24 Teknik Destek</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Kart 5: Güvenlik Sistemleri -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden bg-navy-900">
+                        <img src="./Gemini_Generated_Image_8314f1bf02dc5913.jpeg"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/38bdf8?text=Plaka+Tanima+%26+Hiz+Radar';"
+                             alt="Otoyolda ortalama hız radar ve plaka tanıma (PTS/LPR) güvenlik sistemleri"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-700 text-xs font-semibold">Kamera • Radar • Biyometri</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Güvenlik Sistemleri</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Güvenlik &amp; IP Kamera</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Plaka Tanıma (PTS)</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Hız Radar &amp; Trafik</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Yüz Tanıma Sistemi</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Kart 6: Saha Çözümleri -->
+                <article class="group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white overflow-hidden hover:shadow-xl hover:shadow-slate-200/70 transition-all duration-300">
+                    <div class="h-52 overflow-hidden bg-navy-900">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x400/0f172a/10b981?text=Saha+Cozumleri+%26+Network';"
+                             alt="Fiber optik altyapı, kablosuz ağ ve network sistemleri"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-xs font-semibold">Enerji • Fiber • Network</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Saha Çözümleri</h3>
+                        <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                            Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.
+                        </p>
+                        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Alçak Gerilim Enerji</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Fiber Optik Altyapı</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Kablosuz Ağ Sistemleri</li>
+                            <li class="flex items-center gap-1.5"><span class="text-emerald-500">✓</span> Kurumsal Network</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Etkileşimli Teknoloji Yığını & Yetenekler (Tech Stack Tabs) -->
+    <section id="teknoloji-yigini" class="py-20 lg:py-24 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Teknoloji Yığını</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                    Modern yazılım, bulut ve donanım teknolojileri
+                </h2>
+                <p class="mt-3 text-slate-600">
+                    Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.
+                </p>
+            </div>
+
+            <!-- Filtre Sekmeleri -->
+            <div class="mt-10 flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0" id="stackTabs">
+                <button data-stack="all" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy-900 text-white shadow-md">Tümü</button>
+                <button data-stack="frontend" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300">Frontend &amp; UI/UX</button>
+                <button data-stack="backend" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300">Backend &amp; DB</button>
+                <button data-stack="mobile" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300">Mobil (iOS &amp; Android)</button>
+                <button data-stack="hardware" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300">Donanım &amp; PCB</button>
+                <button data-stack="erp" class="stack-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300">ERP, SaaS &amp; Cloud</button>
+            </div>
+
+            <!-- Teknoloji Kartları Grid -->
+            <div id="stackGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 tab-fade"></div>
+        </div>
+    </section>
+
+    <!-- 5. 3 Adımlı Süreç Bandı -->
+    <section id="surec" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Çalışma Sürecimiz</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                    Fikirden ölçeklenebilir ürüne 3 net adım
+                </h2>
+            </div>
+
+            <div class="mt-14 grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-8 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-blue-200 via-blue-500 to-emerald-400"></div>
+
+                <div class="relative text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-navy-900 text-sky-400 font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg relative z-10 border-4 border-white">01</div>
+                    <h3 class="mt-6 text-xl font-bold text-slate-900">Analiz &amp; Mimari Tasarım</h3>
+                    <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                        İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.
+                    </p>
+                </div>
+
+                <div class="relative text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg relative z-10 border-4 border-white">02</div>
+                    <h3 class="mt-6 text-xl font-bold text-slate-900">Çevik Geliştirme &amp; Üretim</h3>
+                    <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                        Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.
+                    </p>
+                </div>
+
+                <div class="relative text-center px-4">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-lg relative z-10 border-4 border-white">03</div>
+                    <h3 class="mt-6 text-xl font-bold text-slate-900">Yayın, Ölçekleme &amp; 7/24 Destek</h3>
+                    <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+                        Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Koyu KPI / Metrik Şeridi -->
+    <section class="py-16 lg:py-20 bg-navy-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-sky-400">120+</p>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium">Tamamlanan Proje</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-emerald-400">%99.9</p>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium">Sistem Sürekliliği</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-sky-400">50+</p>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium">Kurumsal İş Ortağı</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-emerald-400">7/24</p>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium">Teknik Operasyon &amp; Destek</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim & Teklif Formu -->
+    <section id="iletisim" class="py-20 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Sol Bilgi Alanı -->
+                <div class="lg:col-span-5">
+                    <span data-i18n="contact_label" class="text-brand-600 font-semibold text-sm uppercase tracking-wider">İletişim</span>
+                    <h2 data-i18n="contact_title" class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                        Projenizi birlikte hayata geçirelim
+                    </h2>
+                    <p data-i18n="contact_desc" class="mt-4 text-slate-600 leading-relaxed">
+                        Web yazılım, ERP/SaaS, iOS &amp; Android mobil uygulama, çok katlı PCB tasarımı veya yapay zeka danışmanlığı ihtiyaçlarınız için ekibimizle hemen iletişime geçin.
+                    </p>
+
+                    <div class="mt-8 space-y-4">
+                        <a href="mailto:info@gnstechs.com" class="flex items-center gap-3.5 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-300 transition-colors group">
+                            <div class="w-11 h-11 rounded-lg bg-blue-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">E-Posta</p>
+                                <p class="text-sm font-bold text-slate-900 group-hover:text-brand-600 transition-colors">info@gnstechs.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.gnstechs.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-300 transition-colors group">
+                            <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Web Sitesi</p>
+                                <p class="text-sm font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">www.gnstechs.com</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Form Alanı -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">Ad Soyad *</label>
+                                <input id="fullName" name="fullName" type="text" required placeholder="Adınız Soyadınız"
+                                       class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">E-Posta *</label>
+                                <input id="email" name="email" type="email" required placeholder="ornek@sirket.com"
+                                       class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="company" class="block text-sm font-semibold text-slate-800 mb-1.5">Şirket / Kurum</label>
+                                <input id="company" name="company" type="text" placeholder="Şirket Adı"
+                                       class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="service" class="block text-sm font-semibold text-slate-800 mb-1.5">Hizmet Alanı</label>
+                                <select id="service" name="service"
+                                        class="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all">
+                                    <option value="Web Yazılım / ERP / SaaS">Web Yazılım / ERP / SaaS</option>
+                                    <option value="Mobil Uygulama (iOS & Android)">Mobil Uygulama (iOS &amp; Android)</option>
+                                    <option value="Elektronik Cihaz & PCB Tasarımı">Elektronik Cihaz &amp; PCB Tasarımı</option>
+                                    <option value="Yapay Zeka & Teknoloji Danışmanlığı">Yapay Zeka &amp; Teknoloji Danışmanlığı</option>
+                                    <option value="Güvenlik Sistemleri (PTS & Radar)">Güvenlik Sistemleri (PTS &amp; Radar)</option>
+                                    <option value="Saha Çözümleri & Network">Saha Çözümleri &amp; Network</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-slate-800 mb-1.5">Proje Özeti *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Projenizden ve hedeflerinizden kısaca bahsedin..."
+                                      class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all resize-y"></textarea>
+                        </div>
+
+                        <button type="submit" data-i18n="form_submit" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                            Teklif &amp; Danışmanlık Talep Et
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+
+                        <div id="formFeedback" data-i18n="form_success" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm font-medium">
+                            Talebiniz başarıyla alındı. gnstechs ekibi en kısa sürede sizinle iletişime geçecektir.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Marka -->
+                <div>
+                    <a href="#" class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <span class="text-white font-extrabold text-xl tracking-tight">gns<span class="text-sky-400">techs</span></span>
+                    </a>
+                    <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                        <span data-i18n="footer_description">Yazılım geliştirme, mobil uygulama, elektronik cihaz/PCB tasarımı, güvenlik sistemleri ve yapay zeka çözümleriyle geleceği tasarlıyoruz.</span>
+                    </p>
+                </div>
+
+                <!-- Yazılım -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4" data-i18n="footer_software">Yazılım</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#teknoloji-yigini" class="hover:text-white transition-colors" data-i18n="footer_frontend">Frontend &amp; UI/UX</a></li>
+                        <li><a href="#teknoloji-yigini" class="hover:text-white transition-colors" data-i18n="footer_backend">Backend &amp; API Mimarisi</a></li>
+                        <li><a href="#teknoloji-yigini" class="hover:text-white transition-colors" data-i18n="footer_mobile">Mobil (iOS &amp; Android)</a></li>
+                        <li><a href="#teknoloji-yigini" class="hover:text-white transition-colors" data-i18n="footer_erp">ERP, SaaS &amp; Cloud</a></li>
+                    </ul>
+                </div>
+
+                <!-- Mühendislik -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4" data-i18n="footer_engineering">Mühendislik</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#cozumler" class="hover:text-white transition-colors" data-i18n="footer_electronics">Elektronik &amp; PCB Tasarımı</a></li>
+                        <li><a href="#cozumler" class="hover:text-white transition-colors" data-i18n="footer_embedded">Gömülü Yazılım &amp; IoT</a></li>
+                        <li><a href="#cozumler" class="hover:text-white transition-colors" data-i18n="footer_security">Güvenlik Sistemleri</a></li>
+                        <li><a href="#cozumler" class="hover:text-white transition-colors" data-i18n="footer_field">Saha Çözümleri &amp; Network</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kurumsal -->
+                <div>
+                    <h4 class="text-white font-semibold text-sm mb-4" data-i18n="footer_company">Kurumsal</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#surec" class="hover:text-white transition-colors" data-i18n="footer_process">Çalışma Sürecimiz</a></li>
+                        <li><a href="#teknoloji-yigini" class="hover:text-white transition-colors">Teknoloji Yığını</a></li>
+                        <li><a href="#iletisim" class="hover:text-white transition-colors" data-i18n="footer_contact">İletişim &amp; Teklif Al</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p><span data-i18n="footer_copyright">&copy; 2026 gnstechs (GNS Teknoloji). Tüm hakları saklıdır.</span></p>
+                <p>info@gnstechs.com • www.gnstechs.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Yüzen WhatsApp İletişim Butonu (Animasyonlu) -->
+    <div class="wa-fab-wrap fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
+        <span class="wa-pulse-ring" aria-hidden="true"></span>
+        <a href="https://wa.me/905546662333?text=Merhaba%2C%20gnstechs%20hizmetleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp ile iletişime geç"
+           title="WhatsApp ile iletişime geç"
+           class="wa-fab w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-600 text-white rounded-full focus:outline-none focus:ring-4 focus:ring-emerald-400/50">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 relative z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.92 11.92 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.87 9.87 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.83-9.94 9.83zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Çoklu Dil Desteği (TR, EN, AR, RU, ES, DE, FR)
+        const translations = {
+            tr: {
+                nav_cta: 'Uzmanla Görüş',
+                nav_solutions: 'Çözümler',
+                nav_stack: 'Teknoloji Yığını',
+                nav_sectors: 'Sektörler',
+                nav_process: 'Süreç',
+                nav_why: 'Neden gnstechs?',
+                hero_cta_primary: 'Ücretsiz Danışmanlık Al',
+                hero_cta_secondary: 'Teknoloji Yığınımız',
+                solutions_label: 'Çözümlerimiz',
+                solutions_title: 'Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri',
+                solutions_desc: 'gnstechs olarak yazılım mühendisliği, mobil uygulama geliştirme, elektronik donanım tasarımı ve yapay zeka danışmanlığını tek çatı altında sunuyoruz.',
+                contact_label: 'İletişim',
+                contact_title: 'Projenizi birlikte hayata geçirelim',
+                contact_desc: 'Web yazılım, ERP/SaaS, iOS & Android mobil uygulama, çok katlı PCB tasarımı veya yapay zeka danışmanlığı ihtiyaçlarınız için ekibimizle hemen iletişime geçin.',
+                form_submit: 'Teklif & Danışmanlık Talep Et',
+                form_success: 'Talebiniz başarıyla alındı. gnstechs ekibi en kısa sürede sizinle iletişime geçecektir.',
+                footer_description: 'Yazılım geliştirme, mobil uygulama, elektronik cihaz/PCB tasarımı, güvenlik sistemleri ve yapay zeka çözümleriyle geleceği tasarlıyoruz.',
+                footer_software: 'Yazılım',
+                footer_frontend: 'Frontend & UI/UX',
+                footer_backend: 'Backend & API Mimarisi',
+                footer_mobile: 'Mobil (iOS & Android)',
+                footer_erp: 'ERP, SaaS & Cloud',
+                footer_engineering: 'Mühendislik',
+                footer_electronics: 'Elektronik & PCB Tasarımı',
+                footer_embedded: 'Gömülü Yazılım & IoT',
+                footer_security: 'Güvenlik Sistemleri',
+                footer_field: 'Saha Çözümleri & Network',
+                footer_company: 'Kurumsal',
+                footer_process: 'Çalışma Sürecimiz',
+                footer_stack: 'Teknoloji Yığını',
+                footer_contact: 'İletişim & Teklif Al',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). Tüm hakları saklıdır.',
+
+            },
+            en: {
+                nav_cta: 'Talk to an Expert',
+                nav_solutions: 'Solutions',
+                nav_stack: 'Tech Stack',
+                nav_sectors: 'Sectors',
+                nav_process: 'Process',
+                nav_why: 'Why gnstechs?',
+                hero_cta_primary: 'Get Free Consultation',
+                hero_cta_secondary: 'Our Tech Stack',
+                solutions_label: 'Solutions',
+                solutions_title: 'Results-driven, innovative and scalable technology services',
+                solutions_desc: 'At gnstechs, we deliver software engineering, mobile app development, electronic hardware design, and AI consulting under one roof.',
+                contact_label: 'Contact',
+                contact_title: 'Let’s bring your project to life',
+                contact_desc: 'Contact our team for web software, ERP/SaaS, iOS & Android apps, multi-layer PCB design, or AI consulting.',
+                form_submit: 'Request Quote & Consulting',
+                form_success: 'Your request has been received. The gnstechs team will contact you shortly.',
+                footer_description: 'We design the future through software development, mobile applications, electronic device/PCB design, security systems, and AI solutions.',
+                footer_software: 'Software',
+                footer_frontend: 'Frontend & UI/UX',
+                footer_backend: 'Backend & API Architecture',
+                footer_mobile: 'Mobile (iOS & Android)',
+                footer_erp: 'ERP, SaaS & Cloud',
+                footer_engineering: 'Engineering',
+                footer_electronics: 'Electronics & PCB Design',
+                footer_embedded: 'Embedded Software & IoT',
+                footer_security: 'Security Systems',
+                footer_field: 'Field Solutions & Networking',
+                footer_company: 'Company',
+                footer_process: 'Our Process',
+                footer_stack: 'Technology Stack',
+                footer_contact: 'Contact & Request a Quote',
+                footer_copyright: '© 2026 gnstechs (GNS Technology). All rights reserved.',
+
+            },
+            ar: {
+                nav_cta: 'تحدث مع خبير',
+                nav_solutions: 'الحلول',
+                nav_stack: 'التقنيات',
+                nav_sectors: 'القطاعات',
+                nav_process: 'آلية العمل',
+                nav_why: 'لماذا gnstechs؟',
+                hero_cta_primary: 'احصل على استشارة مجانية',
+                hero_cta_secondary: 'حزمة التقنيات',
+                solutions_label: 'حلولنا',
+                solutions_title: 'خدمات تقنية مبتكرة وقابلة للتوسع تركز على النتائج',
+                solutions_desc: 'في gnstechs نقدم هندسة البرمجيات وتطوير التطبيقات وتصميم الإلكترونيات واستشارات الذكاء الاصطناعي تحت سقف واحد.',
+                contact_label: 'تواصل معنا',
+                contact_title: 'لنحوّل مشروعك إلى واقع',
+                contact_desc: 'تواصل مع فريقنا لطلبات البرمجيات والأنظمة والهواتف وتصميم PCB والذكاء الاصطناعي.',
+                form_submit: 'اطلب عرض سعر واستشارة',
+                form_success: 'تم استلام طلبك بنجاح. سيتواصل معك فريق gnstechs قريباً.',
+                footer_description: 'نصمم المستقبل من خلال تطوير البرمجيات وتطبيقات الهاتف وتصميم الأجهزة الإلكترونية ولوحات PCB وأنظمة الأمن وحلول الذكاء الاصطناعي.',
+                footer_software: 'البرمجيات',
+                footer_frontend: 'الواجهة الأمامية وتجربة/واجهة المستخدم',
+                footer_backend: 'الخلفية وبنية واجهات API',
+                footer_mobile: 'تطبيقات الهاتف (iOS وAndroid)',
+                footer_erp: 'ERP وSaaS والحوسبة السحابية',
+                footer_engineering: 'الهندسة',
+                footer_electronics: 'الإلكترونيات وتصميم PCB',
+                footer_embedded: 'البرمجيات المضمنة وإنترنت الأشياء',
+                footer_security: 'أنظمة الأمن',
+                footer_field: 'الحلول الميدانية والشبكات',
+                footer_company: 'الشركة',
+                footer_process: 'منهجية عملنا',
+                footer_stack: 'مجموعة التقنيات',
+                footer_contact: 'اتصل بنا واطلب عرض سعر',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). جميع الحقوق محفوظة.',
+
+            },
+            ru: {
+                nav_cta: 'Связаться с экспертом',
+                nav_solutions: 'Решения',
+                nav_stack: 'Стек технологий',
+                nav_sectors: 'Отрасли',
+                nav_process: 'Процесс',
+                nav_why: 'Почему gnstechs?',
+                hero_cta_primary: 'Бесплатная консультация',
+                hero_cta_secondary: 'Наш стек технологий',
+                solutions_label: 'Решения',
+                solutions_title: 'Инновационные и масштабируемые технологические услуги',
+                solutions_desc: 'В gnstechs мы объединяем разработку ПО, мобильные приложения, проектирование PCB и ИИ-консалтинг.',
+                contact_label: 'Контакты',
+                contact_title: 'Воплотим ваш проект в жизнь',
+                contact_desc: 'Свяжитесь с нами по вопросам веб-разработки, ERP/SaaS, iOS/Android, PCB и ИИ.',
+                form_submit: 'Запросить расчёт и консультацию',
+                form_success: 'Заявка получена. Команда gnstechs скоро свяжется с вами.',
+                footer_description: 'Мы создаём будущее с помощью разработки ПО, мобильных приложений, проектирования электронных устройств и печатных плат, систем безопасности и решений на базе ИИ.',
+                footer_software: 'Разработка ПО',
+                footer_frontend: 'Frontend и UI/UX',
+                footer_backend: 'Backend и архитектура API',
+                footer_mobile: 'Мобильные приложения (iOS и Android)',
+                footer_erp: 'ERP, SaaS и облачные решения',
+                footer_engineering: 'Инженерия',
+                footer_electronics: 'Электроника и проектирование PCB',
+                footer_embedded: 'Встроенное ПО и IoT',
+                footer_security: 'Системы безопасности',
+                footer_field: 'Решения для объектов и сети',
+                footer_company: 'О компании',
+                footer_process: 'Наш процесс работы',
+                footer_stack: 'Стек технологий',
+                footer_contact: 'Контакты и запрос предложения',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). Все права защищены.',
+
+            },
+            es: {
+                nav_cta: 'Hablar con un experto',
+                nav_solutions: 'Soluciones',
+                nav_stack: 'Stack tecnológico',
+                nav_sectors: 'Sectores',
+                nav_process: 'Proceso',
+                nav_why: '¿Por qué gnstechs?',
+                hero_cta_primary: 'Consultoría gratuita',
+                hero_cta_secondary: 'Nuestro stack',
+                solutions_label: 'Soluciones',
+                solutions_title: 'Servicios tecnológicos innovadores y escalables',
+                solutions_desc: 'En gnstechs reunimos ingeniería de software, apps móviles, diseño de PCB y consultoría de IA.',
+                contact_label: 'Contacto',
+                contact_title: 'Hagamos realidad tu proyecto',
+                contact_desc: 'Contáctanos para software web, ERP/SaaS, apps iOS y Android, PCB multicapa o IA.',
+                form_submit: 'Solicitar cotización y asesoría',
+                form_success: 'Solicitud recibida. El equipo de gnstechs se pondrá en contacto pronto.',
+                footer_description: 'Diseñamos el futuro mediante desarrollo de software, aplicaciones móviles, diseño de dispositivos electrónicos y PCB, sistemas de seguridad y soluciones de IA.',
+                footer_software: 'Software',
+                footer_frontend: 'Frontend y UI/UX',
+                footer_backend: 'Backend y arquitectura de API',
+                footer_mobile: 'Móvil (iOS y Android)',
+                footer_erp: 'ERP, SaaS y Cloud',
+                footer_engineering: 'Ingeniería',
+                footer_electronics: 'Electrónica y diseño de PCB',
+                footer_embedded: 'Software embebido e IoT',
+                footer_security: 'Sistemas de seguridad',
+                footer_field: 'Soluciones de campo y redes',
+                footer_company: 'Empresa',
+                footer_process: 'Nuestro proceso de trabajo',
+                footer_stack: 'Stack tecnológico',
+                footer_contact: 'Contacto y solicitar presupuesto',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). Todos los derechos reservados.',
+
+            },
+            de: {
+                nav_cta: 'Experten sprechen',
+                nav_solutions: 'Lösungen',
+                nav_stack: 'Tech-Stack',
+                nav_sectors: 'Branchen',
+                nav_process: 'Prozess',
+                nav_why: 'Warum gnstechs?',
+                hero_cta_primary: 'Kostenlose Beratung',
+                hero_cta_secondary: 'Unser Tech-Stack',
+                solutions_label: 'Lösungen',
+                solutions_title: 'Ergebnisorientierte, innovative und skalierbare IT-Lösungen',
+                solutions_desc: 'Bei gnstechs vereinen wir Softwareentwicklung, Mobile-Apps, PCB-Design und KI-Beratung.',
+                contact_label: 'Kontakt',
+                contact_title: 'Setzen wir Ihr Projekt gemeinsam um',
+                contact_desc: 'Kontaktieren Sie uns für Web-Software, ERP/SaaS, iOS/Android-Apps, PCB-Design oder KI.',
+                form_submit: 'Angebot & Beratung anfordern',
+                form_success: 'Ihre Anfrage ist eingegangen. Das gnstechs-Team meldet sich in Kürze.',
+                footer_description: 'Wir gestalten die Zukunft mit Softwareentwicklung, mobilen Anwendungen, Elektronik- und PCB-Design, Sicherheitssystemen und KI-Lösungen.',
+                footer_software: 'Software',
+                footer_frontend: 'Frontend & UI/UX',
+                footer_backend: 'Backend & API-Architektur',
+                footer_mobile: 'Mobil (iOS & Android)',
+                footer_erp: 'ERP, SaaS & Cloud',
+                footer_engineering: 'Engineering',
+                footer_electronics: 'Elektronik & PCB-Design',
+                footer_embedded: 'Embedded Software & IoT',
+                footer_security: 'Sicherheitssysteme',
+                footer_field: 'Vor-Ort-Lösungen & Netzwerke',
+                footer_company: 'Unternehmen',
+                footer_process: 'Unser Arbeitsprozess',
+                footer_stack: 'Technologie-Stack',
+                footer_contact: 'Kontakt & Angebot anfordern',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). Alle Rechte vorbehalten.',
+
+            },
+            fr: {
+                nav_cta: 'Parler à un expert',
+                nav_solutions: 'Solutions',
+                nav_stack: 'Stack technique',
+                nav_sectors: 'Secteurs',
+                nav_process: 'Processus',
+                nav_why: 'Pourquoi gnstechs ?',
+                hero_cta_primary: 'Conseil gratuit',
+                hero_cta_secondary: 'Notre stack technique',
+                solutions_label: 'Solutions',
+                solutions_title: 'Services technologiques innovants et évolutifs',
+                solutions_desc: 'Chez gnstechs, nous réunissons logiciel, mobile, conception PCB et conseil en IA.',
+                contact_label: 'Contact',
+                contact_title: 'Donnons vie à votre projet',
+                contact_desc: 'Contactez notre équipe pour vos projets web, ERP/SaaS, iOS/Android, PCB ou IA.',
+                form_submit: 'Demander un devis et conseil',
+                form_success: 'Votre demande a bien été reçue. L’équipe gnstechs vous contactera bientôt.',
+                footer_description: 'Nous façonnons l’avenir grâce au développement logiciel, aux applications mobiles, à la conception électronique et PCB, aux systèmes de sécurité et aux solutions d’IA.',
+                footer_software: 'Logiciels',
+                footer_frontend: 'Frontend & UI/UX',
+                footer_backend: 'Backend & architecture API',
+                footer_mobile: 'Mobile (iOS et Android)',
+                footer_erp: 'ERP, SaaS & Cloud',
+                footer_engineering: 'Ingénierie',
+                footer_electronics: 'Électronique & conception PCB',
+                footer_embedded: 'Logiciels embarqués & IoT',
+                footer_security: 'Systèmes de sécurité',
+                footer_field: 'Solutions terrain & réseaux',
+                footer_company: 'Entreprise',
+                footer_process: 'Notre processus de travail',
+                footer_stack: 'Stack technologique',
+                footer_contact: 'Contact & demande de devis',
+                footer_copyright: '© 2026 gnstechs (GNS Teknoloji). Tous droits réservés.',
+
+            },
+        };
+
+        const langSelectDesktop = document.getElementById('langSelectDesktop');
+        const langSelectMobile = document.getElementById('langSelectMobile');
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.tr;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    const textNode = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim()); if (textNode) textNode.nodeValue = dict[key]; else el.insertBefore(document.createTextNode(dict[key]), el.firstChild);
+                }
+            });
+            if (langSelectDesktop) langSelectDesktop.value = lang;
+            if (langSelectMobile) langSelectMobile.value = lang;
+            try { localStorage.setItem('gnstechs_lang', lang); } catch (_) {}
+        }
+
+        [langSelectDesktop, langSelectMobile].forEach(select => {
+            if (select) {
+                select.addEventListener('change', (e) => applyLanguage(e.target.value));
+            }
+        });
+
+        let savedLang = 'tr';
+        try { savedLang = localStorage.getItem('gnstechs_lang') || 'tr'; } catch (_) {}
+        applyLanguage(savedLang);
+
+        // Mobil Menü Kontrolü
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                if (menuIconOpen && menuIconClose) {
+                    menuIconOpen.classList.toggle('hidden', !isHidden);
+                    menuIconClose.classList.toggle('hidden', isHidden);
+                }
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    if (menuIconOpen && menuIconClose) {
+                        menuIconOpen.classList.remove('hidden');
+                        menuIconClose.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        // Teknoloji Yığını Verileri
+        const stackItems = [
+            { name: 'React & Next.js', cat: 'frontend', tag: 'Frontend', desc: 'Yüksek performanslı, SSR/SSG destekli modern web arayüzleri.' },
+            { name: 'TypeScript & Tailwind', cat: 'frontend', tag: 'UI / UX', desc: 'Tip güvenli kod yapısı ve tüm cihazlarla uyumlu tasarım sistemleri.' },
+            { name: 'Node.js & Python', cat: 'backend', tag: 'Backend', desc: 'Mikroservisler, REST/GraphQL API ve yapay zeka servisleri.' },
+            { name: 'PostgreSQL & Redis', cat: 'backend', tag: 'Veritabanı', desc: 'İlişkisel veri bütünlüğü, yüksek hızlı önbellekleme ve ölçekleme.' },
+            { name: 'Flutter & React Native', cat: 'mobile', tag: 'Cross-Platform', desc: 'Tek kod tabanıyla hem iOS hem Android için akıcı mobil deneyim.' },
+            { name: 'Swift & Kotlin', cat: 'mobile', tag: 'Native Mobil', desc: 'Donanım odaklı, yüksek güvenlikli yerel mobil uygulamalar.' },
+            { name: 'Altium / KiCad PCB', cat: 'hardware', tag: 'Donanım', desc: 'Çok katlı (multi-layer) elektronik devre kartı tasarımı ve üretimi.' },
+            { name: 'STM32 / ESP32 / RTOS', cat: 'hardware', tag: 'Gömülü', desc: 'Embedded C/C++, IoT sensör ağları, MQTT/BLE/LoRaWAN haberleşme.' },
+            { name: 'ERP & Multi-Tenant SaaS', cat: 'erp', tag: 'Kurumsal', desc: 'Üretim, stok, finans ve müşteri yönetimi için modüler bulut yazılımlar.' },
+            { name: 'Docker & Kubernetes', cat: 'erp', tag: 'Cloud / DevOps', desc: 'CI/CD otomasyonu, konteyner mimarisi ve %99.9 erişilebilirlik.' },
+        ];
+
+        const stackGrid = document.getElementById('stackGrid');
+        const stackTabs = document.querySelectorAll('.stack-tab');
+
+        function renderStack(filter = 'all') {
+            if (!stackGrid) return;
+            const filtered = filter === 'all' ? stackItems : stackItems.filter(item => item.cat === filter);
+            stackGrid.innerHTML = filtered.map(item => `
+                <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold mb-3">${item.tag}</span>
+                    <h4 class="text-base font-bold text-slate-900">${item.name}</h4>
+                    <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        stackTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                stackTabs.forEach(b => {
+                    b.classList.remove('bg-navy-900', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.add('bg-navy-900', 'text-white', 'shadow-md');
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                renderStack(btn.dataset.stack);
+            });
+        });
+
+        renderStack('all');
+
+        // İletişim Formu Gönderim İşlemi
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (formFeedback) {
+                    formFeedback.classList.remove('hidden');
+                }
+                contactForm.reset();
+            });
+        }
+    </script>
+
+<script>
+/* Complete seven-language localization layer. */
+const gnsStaticTranslations = {"en": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "GNS Technology • Software, Mobile, PCB & Embedded Systems", "Teknolojiler": "Technologies", "Teklif Al": "Request a Quote", "Geleceği Tasarlıyoruz": "Designing the Future", "Çözümler": "Solutions", "Teknoloji Yığını": "Technology Stack", "Sektörler": "Industries", "Süreç": "Process", "Neden gnstechs?": "Why gnstechs?", "Multidisipliner Teknoloji & Mühendislik Girişimi": "Multidisciplinary Technology & Engineering Initiative", "Geleceği Tasarlıyoruz:": "Designing the Future:", "Yazılımdan Donanıma": "From Software to Hardware", "Uçtan Uca Teknoloji": "End-to-End Technology", "Her ölçekteki işletme için ölçeklenebilir": "Scalable solutions for businesses of every size", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "web, mobile (iOS/Android), ERP & SaaS software", "geliştiriyor; çok katlı": "we develop; multilayer", "PCB devre kartı tasarımı, gömülü sistemler": "PCB circuit-board design and embedded systems", "ve yapay zeka danışmanlığı": "and AI consulting", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "to deliver turnkey solutions from concept to production.", "Sistem Sürekliliği": "System Availability", "7/24 Aktif": "Active 24/7", "Donanım & Yazılım": "Hardware & Software", "Tam Entegrasyon": "Full Integration", "İyi Performans & Hız": "High Performance & Speed", "Anlık Veri Senkronizasyonu": "Real-Time Data Synchronization", "Yüksek Siber Güvenlik": "Advanced Cybersecurity", "Şifreli & Güvenli Mimari": "Encrypted & Secure Architecture", "7/24 Online Destek": "24/7 Online Support", "Kesintisiz Teknik Operasyon": "Continuous Technical Operations", "Uzun Yıllar Garanti": "Long-Term Warranty", "Hassas & Minimalist Tasarım": "Precision & Minimalist Design", "Çözümlerimiz": "Our Solutions", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "Results-driven, innovative and scalable technology services", "Web • ERP • SaaS": "Web • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "Software Services & Enterprise Systems", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "We build modern web applications, multi-tenant SaaS platforms, custom ERP/CRM systems, inventory and production tracking, and end-to-end API and cloud integrations.", "Mobil Uygulama Tasarımı & Geliştirme": "Mobile App Design & Development", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "High-performance mobile apps built with native (Swift, Kotlin) and cross-platform (Flutter, React Native) technologies, featuring fast synchronization and payment, map, and notification integrations.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "Electronic Device Design, PCB & Embedded Software", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "Multilayer circuit-board design and manufacturing, precision minimalist hardware engineering, custom-color production, industrial designs with long-term warranty, and embedded IoT software.", "Yapay Zeka & Teknoloji Danışmanlığı": "AI & Technology Consulting", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "AI-powered automation, computer vision, LLM integrations, data analytics, and strategic technology consulting to accelerate your business’s digital transformation.", "Güvenlik Sistemleri": "Security Systems", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "24/7 proactive protection with high-resolution IP camera systems, AI-powered license plate recognition (LPR), speed radar systems, urban traffic security systems, and advanced facial recognition solutions.", "Saha Çözümleri": "Field Solutions", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "Low-voltage power infrastructure for demanding field conditions, high-speed fiber-optic lines, long-range wireless networks, and end-to-end manageable enterprise networking solutions.", "Modern yazılım, bulut ve donanım teknolojileri": "Modern software, cloud and hardware technologies", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "We develop your projects using current, secure, and sustainable industry standards.", "Tümü": "All", "Frontend & UI/UX": "Frontend & UI/UX", "Backend & DB": "Backend & DB", "Mobil (iOS & Android)": "Mobile (iOS & Android)", "Donanım & PCB": "Hardware & PCB", "ERP, SaaS & Cloud": "ERP, SaaS & Cloud", "Çalışma Sürecimiz": "Our Process", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 clear steps from idea to scalable product", "Analiz & Mimari Tasarım": "Analysis & Architecture Design", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "We plan your business goals, user experience (UI/UX), database schema, and PCB hardware requirements down to the finest detail.", "Çevik Geliştirme & Üretim": "Agile Development & Production", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "We bring web/mobile software, API services, and embedded/electronic prototypes to life through transparent sprints and continuous testing.", "Yayın, Ölçekleme & 7/24 Destek": "Launch, Scaling & 24/7 Support", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "We help your project grow continuously with cloud infrastructure, app-store releases, cybersecurity checks, and long-term maintenance and support.", "Tamamlanan Proje": "Completed Projects", "Kurumsal İş Ortağı": "Corporate Partners", "Teknik Operasyon & Destek": "Technical Operations & Support", "Projenizi birlikte hayata geçirelim": "Let’s bring your project to life together", "Ad Soyad *": "Full Name *", "E-Posta": "Email", "Şirket / Kurum": "Company / Organization", "Hizmet Alanı": "Service Area", "Proje Özeti *": "Project Summary *", "Teklif & Danışmanlık Talep Et": "Request a Quote & Consultation", "Yazılım": "Software", "Mühendislik": "Engineering", "Kurumsal": "Corporate", "İletişim & Teklif Al": "Contact & Request a Quote"}, "ar": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "تقنية GNS • البرمجيات والهواتف وPCB والأنظمة المضمنة", "Teknolojiler": "التقنيات", "Teklif Al": "اطلب عرض سعر", "Geleceği Tasarlıyoruz": "نصمم المستقبل", "Çözümler": "الحلول", "Teknoloji Yığını": "مجموعة التقنيات", "Sektörler": "القطاعات", "Süreç": "آلية العمل", "Neden gnstechs?": "لماذا gnstechs؟", "Multidisipliner Teknoloji & Mühendislik Girişimi": "مبادرة متعددة التخصصات في التقنية والهندسة", "Geleceği Tasarlıyoruz:": "نصمم المستقبل:", "Yazılımdan Donanıma": "من البرمجيات إلى الأجهزة", "Uçtan Uca Teknoloji": "تقنية متكاملة من البداية إلى النهاية", "Her ölçekteki işletme için ölçeklenebilir": "حلول قابلة للتوسع للشركات من جميع الأحجام", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "برمجيات الويب والهواتف (iOS/Android) وERP وSaaS", "geliştiriyor; çok katlı": "نطور؛ ومتعددة الطبقات", "PCB devre kartı tasarımı, gömülü sistemler": "تصميم لوحات الدوائر المطبوعة والأنظمة المضمنة", "ve yapay zeka danışmanlığı": "واستشارات الذكاء الاصطناعي", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "لنقدم حلولاً متكاملة من الفكرة إلى الإنتاج.", "Sistem Sürekliliği": "استمرارية النظام", "7/24 Aktif": "نشط على مدار الساعة", "Donanım & Yazılım": "الأجهزة والبرمجيات", "Tam Entegrasyon": "تكامل كامل", "İyi Performans & Hız": "أداء وسرعة عاليان", "Anlık Veri Senkronizasyonu": "مزامنة البيانات في الوقت الفعلي", "Yüksek Siber Güvenlik": "أمن سيبراني متقدم", "Şifreli & Güvenli Mimari": "بنية آمنة ومشفرة", "7/24 Online Destek": "دعم عبر الإنترنت على مدار الساعة", "Kesintisiz Teknik Operasyon": "عمليات تقنية متواصلة", "Uzun Yıllar Garanti": "ضمان لسنوات طويلة", "Hassas & Minimalist Tasarım": "تصميم دقيق وبسيط", "Çözümlerimiz": "حلولنا", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "خدمات تقنية مبتكرة وقابلة للتوسع تركز على النتائج", "Web • ERP • SaaS": "الويب • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "خدمات البرمجيات وأنظمة المؤسسات", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "نطور تطبيقات ويب حديثة ومنصات SaaS متعددة المستأجرين وأنظمة ERP/CRM مخصصة وتتبع المخزون والإنتاج وتكاملات API والسحابة المتكاملة.", "Mobil Uygulama Tasarımı & Geliştirme": "تصميم وتطوير تطبيقات الهاتف", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "تطبيقات هاتف عالية الأداء باستخدام تقنيات Native وCross-platform، مع مزامنة سريعة وتكامل الدفع والخرائط والإشعارات.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "تصميم الأجهزة الإلكترونية وPCB والبرمجيات المضمنة", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "تصميم وتصنيع لوحات دوائر متعددة الطبقات، وهندسة أجهزة دقيقة وبسيطة، وإنتاج بألوان حسب الطلب، وتصاميم صناعية بضمان طويل وبرمجيات IoT مضمنة.", "Yapay Zeka & Teknoloji Danışmanlığı": "استشارات الذكاء الاصطناعي والتقنية", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "الأتمتة المدعومة بالذكاء الاصطناعي ومعالجة الصور وتكاملات LLM وتحليل البيانات والاستشارات التقنية الاستراتيجية لتسريع التحول الرقمي لأعمالكم.", "Güvenlik Sistemleri": "أنظمة الأمن", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "حماية استباقية على مدار الساعة عبر كاميرات IP عالية الدقة والتعرف على لوحات المركبات بالذكاء الاصطناعي وأنظمة رادار السرعة وأمن المرور الحضري والتعرف المتقدم على الوجه.", "Saha Çözümleri": "حلول ميدانية", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "بنية طاقة منخفضة الجهد للظروف الميدانية الصعبة وخطوط ألياف ضوئية عالية السرعة وشبكات لاسلكية بعيدة المدى وحلول شبكات مؤسسية قابلة للإدارة بالكامل.", "Modern yazılım, bulut ve donanım teknolojileri": "تقنيات البرمجيات والسحابة والأجهزة الحديثة", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "نطور مشاريعكم وفق معايير الصناعة الحديثة والآمنة والمستدامة.", "Tümü": "الكل", "Frontend & UI/UX": "الواجهة الأمامية وتجربة المستخدم", "Backend & DB": "الخلفية وقواعد البيانات", "Mobil (iOS & Android)": "الهاتف (iOS وAndroid)", "Donanım & PCB": "الأجهزة وPCB", "ERP, SaaS & Cloud": "ERP وSaaS والسحابة", "Çalışma Sürecimiz": "منهجية عملنا", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 خطوات واضحة من الفكرة إلى منتج قابل للتوسع", "Analiz & Mimari Tasarım": "التحليل والتصميم المعماري", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "نخطط لأهداف أعمالكم وتجربة المستخدم ومخطط قاعدة البيانات ومتطلبات أجهزة PCB بأدق التفاصيل.", "Çevik Geliştirme & Üretim": "التطوير والإنتاج المرن", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "ننفذ برمجيات الويب والهواتف وخدمات API والنماذج الأولية المضمنة والإلكترونية عبر دورات عمل شفافة واختبارات مستمرة.", "Yayın, Ölçekleme & 7/24 Destek": "الإطلاق والتوسع والدعم على مدار الساعة", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "نعزز نمو مشروعكم باستمرار عبر البنية السحابية وإصدارات المتاجر وفحوصات الأمن السيبراني والصيانة والدعم طويل الأمد.", "Tamamlanan Proje": "المشاريع المنجزة", "Kurumsal İş Ortağı": "شركاء الأعمال", "Teknik Operasyon & Destek": "العمليات التقنية والدعم", "Projenizi birlikte hayata geçirelim": "لنجعل مشروعكم واقعاً معاً", "Ad Soyad *": "الاسم الكامل *", "E-Posta": "البريد الإلكتروني", "Şirket / Kurum": "الشركة / المؤسسة", "Hizmet Alanı": "مجال الخدمة", "Proje Özeti *": "ملخص المشروع *", "Teklif & Danışmanlık Talep Et": "اطلب عرض سعر واستشارة", "Yazılım": "البرمجيات", "Mühendislik": "الهندسة", "Kurumsal": "الشركات", "İletişim & Teklif Al": "تواصل واطلب عرض سعر"}, "de": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "GNS Technology • Software, Mobilgeräte, PCB & eingebettete Systeme", "Teknolojiler": "Technologien", "Teklif Al": "Angebot anfordern", "Geleceği Tasarlıyoruz": "Wir gestalten die Zukunft", "Çözümler": "Lösungen", "Teknoloji Yığını": "Technologie-Stack", "Sektörler": "Branchen", "Süreç": "Prozess", "Neden gnstechs?": "Warum gnstechs?", "Multidisipliner Teknoloji & Mühendislik Girişimi": "Interdisziplinäre Technologie- und Engineering-Initiative", "Geleceği Tasarlıyoruz:": "Wir gestalten die Zukunft:", "Yazılımdan Donanıma": "Von Software bis Hardware", "Uçtan Uca Teknoloji": "Technologie aus einer Hand", "Her ölçekteki işletme için ölçeklenebilir": "Skalierbare Lösungen für Unternehmen jeder Größe", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "Web-, Mobil- (iOS/Android), ERP- und SaaS-Software", "geliştiriyor; çok katlı": "entwickeln; mehrlagige", "PCB devre kartı tasarımı, gömülü sistemler": "PCB-Leiterplattendesign und eingebettete Systeme", "ve yapay zeka danışmanlığı": "und KI-Beratung", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "und bieten schlüsselfertige Lösungen von der Idee bis zur Produktion.", "Sistem Sürekliliği": "Systemverfügbarkeit", "7/24 Aktif": "Rund um die Uhr aktiv", "Donanım & Yazılım": "Hardware & Software", "Tam Entegrasyon": "Vollständige Integration", "İyi Performans & Hız": "Hohe Leistung & Geschwindigkeit", "Anlık Veri Senkronizasyonu": "Echtzeit-Datensynchronisierung", "Yüksek Siber Güvenlik": "Hohe Cybersicherheit", "Şifreli & Güvenli Mimari": "Verschlüsselte & sichere Architektur", "7/24 Online Destek": "24/7-Online-Support", "Kesintisiz Teknik Operasyon": "Unterbrechungsfreier technischer Betrieb", "Uzun Yıllar Garanti": "Langjährige Garantie", "Hassas & Minimalist Tasarım": "Präzises & minimalistisches Design", "Çözümlerimiz": "Unsere Lösungen", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "Ergebnisorientierte, innovative und skalierbare Technologiedienstleistungen", "Web • ERP • SaaS": "Web • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "Softwaredienstleistungen & Unternehmenssysteme", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "Wir entwickeln moderne Webanwendungen, mandantenfähige SaaS-Plattformen, individuelle ERP/CRM-Systeme, Lager- und Produktionsverfolgung sowie durchgängige API- und Cloud-Integrationen.", "Mobil Uygulama Tasarımı & Geliştirme": "Design & Entwicklung mobiler Apps", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "Leistungsstarke mobile Apps mit nativen (Swift, Kotlin) und plattformübergreifenden Technologien (Flutter, React Native), schneller Synchronisierung sowie Zahlungs-, Karten- und Benachrichtigungsintegration.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "Elektronikgeräte-, PCB- und Embedded-Software-Design", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "Mehrlagiges Leiterplattendesign und -fertigung, präzise minimalistische Hardwareentwicklung, Fertigung in Wunschfarben, langlebige Industriedesigns und eingebettete IoT-Software.", "Yapay Zeka & Teknoloji Danışmanlığı": "KI- & Technologieberatung", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "KI-gestützte Automatisierung, Bildverarbeitung, LLM-Integrationen, Datenanalyse und strategische Technologieberatung zur Beschleunigung Ihrer digitalen Transformation.", "Güvenlik Sistemleri": "Sicherheitssysteme", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "Rund-um-die-Uhr-Schutz durch hochauflösende IP-Kameras, KI-gestützte Kennzeichenerkennung, Geschwindigkeitsradar, städtische Verkehrssicherheitssysteme und fortschrittliche Gesichtserkennung.", "Saha Çözümleri": "Vor-Ort-Lösungen", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "Niederspannungs-Energieinfrastruktur für anspruchsvolle Einsatzorte, schnelle Glasfaserleitungen, weitreichende Funknetze und durchgängig verwaltbare Unternehmensnetzwerke.", "Modern yazılım, bulut ve donanım teknolojileri": "Moderne Software-, Cloud- und Hardwaretechnologien", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "Wir entwickeln Ihre Projekte nach aktuellen, sicheren und nachhaltigen Industriestandards.", "Tümü": "Alle", "Frontend & UI/UX": "Frontend & UI/UX", "Backend & DB": "Backend & DB", "Mobil (iOS & Android)": "Mobil (iOS & Android)", "Donanım & PCB": "Hardware & PCB", "ERP, SaaS & Cloud": "ERP, SaaS & Cloud", "Çalışma Sürecimiz": "Unser Prozess", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 klare Schritte von der Idee zum skalierbaren Produkt", "Analiz & Mimari Tasarım": "Analyse & Architekturdesign", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "Wir planen Ihre Geschäftsziele, das Benutzererlebnis (UI/UX), das Datenbankschema und die PCB-Hardwareanforderungen bis ins Detail.", "Çevik Geliştirme & Üretim": "Agile Entwicklung & Produktion", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "Wir realisieren Web-/Mobilsoftware, API-Dienste und Embedded-/Elektronikprototypen mit transparenten Sprints und kontinuierlichen Tests.", "Yayın, Ölçekleme & 7/24 Destek": "Launch, Skalierung & 24/7-Support", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "Mit Cloud-Infrastruktur, Store-Veröffentlichungen, Cybersicherheitsprüfungen sowie langfristiger Wartung und Unterstützung entwickeln wir Ihr Projekt kontinuierlich weiter.", "Tamamlanan Proje": "Abgeschlossene Projekte", "Kurumsal İş Ortağı": "Unternehmenspartner", "Teknik Operasyon & Destek": "Technischer Betrieb & Support", "Projenizi birlikte hayata geçirelim": "Setzen wir Ihr Projekt gemeinsam um", "Ad Soyad *": "Vor- und Nachname *", "E-Posta": "E-Mail", "Şirket / Kurum": "Unternehmen / Organisation", "Hizmet Alanı": "Leistungsbereich", "Proje Özeti *": "Projektübersicht *", "Teklif & Danışmanlık Talep Et": "Angebot & Beratung anfordern", "Yazılım": "Software", "Mühendislik": "Engineering", "Kurumsal": "Unternehmen", "İletişim & Teklif Al": "Kontakt & Angebot anfordern"}, "es": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "Tecnología GNS • Software, móviles, PCB y sistemas embebidos", "Teknolojiler": "Tecnologías", "Teklif Al": "Solicitar presupuesto", "Geleceği Tasarlıyoruz": "Diseñamos el futuro", "Çözümler": "Soluciones", "Teknoloji Yığını": "Stack tecnológico", "Sektörler": "Sectores", "Süreç": "Proceso", "Neden gnstechs?": "¿Por qué gnstechs?", "Multidisipliner Teknoloji & Mühendislik Girişimi": "Iniciativa multidisciplinar de tecnología e ingeniería", "Geleceği Tasarlıyoruz:": "Diseñamos el futuro:", "Yazılımdan Donanıma": "Del software al hardware", "Uçtan Uca Teknoloji": "Tecnología integral", "Her ölçekteki işletme için ölçeklenebilir": "Soluciones escalables para empresas de cualquier tamaño", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "software web, móvil (iOS/Android), ERP y SaaS", "geliştiriyor; çok katlı": "desarrollamos; placas multicapa", "PCB devre kartı tasarımı, gömülü sistemler": "diseño de placas PCB y sistemas embebidos", "ve yapay zeka danışmanlığı": "y consultoría de IA", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "y ofrecemos soluciones llave en mano desde la idea hasta la producción.", "Sistem Sürekliliği": "Disponibilidad del sistema", "7/24 Aktif": "Activo 24/7", "Donanım & Yazılım": "Hardware y software", "Tam Entegrasyon": "Integración completa", "İyi Performans & Hız": "Alto rendimiento y velocidad", "Anlık Veri Senkronizasyonu": "Sincronización de datos en tiempo real", "Yüksek Siber Güvenlik": "Ciberseguridad avanzada", "Şifreli & Güvenli Mimari": "Arquitectura cifrada y segura", "7/24 Online Destek": "Soporte online 24/7", "Kesintisiz Teknik Operasyon": "Operaciones técnicas ininterrumpidas", "Uzun Yıllar Garanti": "Garantía de larga duración", "Hassas & Minimalist Tasarım": "Diseño preciso y minimalista", "Çözümlerimiz": "Nuestras soluciones", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "Servicios tecnológicos innovadores, escalables y orientados a resultados", "Web • ERP • SaaS": "Web • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "Servicios de software y sistemas empresariales", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "Desarrollamos aplicaciones web modernas, plataformas SaaS multiinquilino, sistemas ERP/CRM a medida, seguimiento de inventario y producción e integraciones completas de API y nube.", "Mobil Uygulama Tasarımı & Geliştirme": "Diseño y desarrollo de aplicaciones móviles", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "Aplicaciones móviles de alto rendimiento con tecnologías nativas y multiplataforma, sincronización rápida e integración de pagos, mapas y notificaciones.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "Diseño de dispositivos electrónicos, PCB y software embebido", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "Diseño y fabricación de placas multicapa, ingeniería de hardware precisa y minimalista, fabricación en colores personalizados, diseños industriales con garantía prolongada y software IoT embebido.", "Yapay Zeka & Teknoloji Danışmanlığı": "Consultoría de IA y tecnología", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "Automatización con IA, visión artificial, integraciones LLM, análisis de datos y consultoría tecnológica estratégica para acelerar la transformación digital de su empresa.", "Güvenlik Sistemleri": "Sistemas de seguridad", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "Protección proactiva 24/7 mediante cámaras IP de alta resolución, reconocimiento de matrículas con IA, radares de velocidad, seguridad vial urbana y reconocimiento facial avanzado.", "Saha Çözümleri": "Soluciones de campo", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "Infraestructura eléctrica de baja tensión para condiciones exigentes, líneas de fibra óptica de alta velocidad, redes inalámbricas de largo alcance y soluciones de red empresarial gestionables de extremo a extremo.", "Modern yazılım, bulut ve donanım teknolojileri": "Tecnologías modernas de software, nube y hardware", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "Desarrollamos sus proyectos conforme a estándares industriales actuales, seguros y sostenibles.", "Tümü": "Todos", "Frontend & UI/UX": "Frontend y UI/UX", "Backend & DB": "Backend y bases de datos", "Mobil (iOS & Android)": "Móvil (iOS y Android)", "Donanım & PCB": "Hardware y PCB", "ERP, SaaS & Cloud": "ERP, SaaS y nube", "Çalışma Sürecimiz": "Nuestro proceso", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 pasos claros de la idea al producto escalable", "Analiz & Mimari Tasarım": "Análisis y diseño de arquitectura", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "Planificamos al detalle sus objetivos empresariales, la experiencia de usuario, el esquema de base de datos y los requisitos de hardware PCB.", "Çevik Geliştirme & Üretim": "Desarrollo ágil y producción", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "Hacemos realidad software web y móvil, servicios API y prototipos embebidos/electrónicos mediante sprints transparentes y pruebas continuas.", "Yayın, Ölçekleme & 7/24 Destek": "Lanzamiento, escalado y soporte 24/7", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "Impulsamos el crecimiento continuo de su proyecto con infraestructura en la nube, publicaciones en tiendas, controles de ciberseguridad y mantenimiento y soporte a largo plazo.", "Tamamlanan Proje": "Proyectos completados", "Kurumsal İş Ortağı": "Socios corporativos", "Teknik Operasyon & Destek": "Operaciones técnicas y soporte", "Projenizi birlikte hayata geçirelim": "Hagamos realidad su proyecto juntos", "Ad Soyad *": "Nombre completo *", "E-Posta": "Correo electrónico", "Şirket / Kurum": "Empresa / organización", "Hizmet Alanı": "Área de servicio", "Proje Özeti *": "Resumen del proyecto *", "Teklif & Danışmanlık Talep Et": "Solicitar presupuesto y asesoramiento", "Yazılım": "Software", "Mühendislik": "Ingeniería", "Kurumsal": "Corporativo", "İletişim & Teklif Al": "Contacto y presupuesto"}, "fr": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "GNS Technologie • Logiciels, mobile, PCB et systèmes embarqués", "Teknolojiler": "Technologies", "Teklif Al": "Demander un devis", "Geleceği Tasarlıyoruz": "Nous concevons l’avenir", "Çözümler": "Solutions", "Teknoloji Yığını": "Stack technologique", "Sektörler": "Secteurs", "Süreç": "Processus", "Neden gnstechs?": "Pourquoi gnstechs ?", "Multidisipliner Teknoloji & Mühendislik Girişimi": "Initiative pluridisciplinaire en technologie et ingénierie", "Geleceği Tasarlıyoruz:": "Nous concevons l’avenir :", "Yazılımdan Donanıma": "Du logiciel au matériel", "Uçtan Uca Teknoloji": "Technologie de bout en bout", "Her ölçekteki işletme için ölçeklenebilir": "Des solutions évolutives pour les entreprises de toutes tailles", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "logiciels web, mobiles (iOS/Android), ERP et SaaS", "geliştiriyor; çok katlı": "développons ; des circuits multicouches", "PCB devre kartı tasarımı, gömülü sistemler": "conception de circuits imprimés PCB et systèmes embarqués", "ve yapay zeka danışmanlığı": "et conseil en IA", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "pour proposer des solutions clés en main, de l’idée à la production.", "Sistem Sürekliliği": "Disponibilité du système", "7/24 Aktif": "Actif 24 h/24", "Donanım & Yazılım": "Matériel et logiciel", "Tam Entegrasyon": "Intégration complète", "İyi Performans & Hız": "Performance et rapidité", "Anlık Veri Senkronizasyonu": "Synchronisation des données en temps réel", "Yüksek Siber Güvenlik": "Cybersécurité renforcée", "Şifreli & Güvenli Mimari": "Architecture chiffrée et sécurisée", "7/24 Online Destek": "Assistance en ligne 24 h/24", "Kesintisiz Teknik Operasyon": "Opérations techniques continues", "Uzun Yıllar Garanti": "Garantie longue durée", "Hassas & Minimalist Tasarım": "Design précis et minimaliste", "Çözümlerimiz": "Nos solutions", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "Services technologiques innovants, évolutifs et axés sur les résultats", "Web • ERP • SaaS": "Web • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "Services logiciels et systèmes d’entreprise", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "Nous développons des applications web modernes, des plateformes SaaS multi-tenant, des systèmes ERP/CRM sur mesure, le suivi des stocks et de la production, ainsi que des intégrations API et cloud de bout en bout.", "Mobil Uygulama Tasarımı & Geliştirme": "Conception et développement d’applications mobiles", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "Applications mobiles performantes utilisant des technologies natives et multiplateformes, avec synchronisation rapide et intégration des paiements, cartes et notifications.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "Conception d’appareils électroniques, PCB et logiciels embarqués", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "Conception et fabrication de circuits multicouches, ingénierie matérielle précise et minimaliste, fabrication en couleurs personnalisées, designs industriels garantis sur le long terme et logiciels IoT embarqués.", "Yapay Zeka & Teknoloji Danışmanlığı": "Conseil en IA et technologie", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "Automatisation par IA, vision par ordinateur, intégrations LLM, analyse de données et conseil technologique stratégique pour accélérer la transformation numérique de votre entreprise.", "Güvenlik Sistemleri": "Systèmes de sécurité", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "Protection proactive 24 h/24 grâce à des caméras IP haute résolution, à la reconnaissance des plaques par IA, aux radars de vitesse, aux systèmes de sécurité routière urbaine et à la reconnaissance faciale avancée.", "Saha Çözümleri": "Solutions terrain", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "Infrastructures électriques basse tension adaptées aux environnements difficiles, liaisons fibre optique haut débit, réseaux sans fil longue portée et solutions réseau d’entreprise entièrement administrables.", "Modern yazılım, bulut ve donanım teknolojileri": "Technologies modernes de logiciels, cloud et matériel", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "Nous développons vos projets selon des normes industrielles actuelles, sûres et durables.", "Tümü": "Tout", "Frontend & UI/UX": "Frontend et UI/UX", "Backend & DB": "Backend et bases de données", "Mobil (iOS & Android)": "Mobile (iOS et Android)", "Donanım & PCB": "Matériel et PCB", "ERP, SaaS & Cloud": "ERP, SaaS et cloud", "Çalışma Sürecimiz": "Notre processus", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 étapes claires de l’idée au produit évolutif", "Analiz & Mimari Tasarım": "Analyse et conception d’architecture", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "Nous planifions dans le détail vos objectifs métier, l’expérience utilisateur, le schéma de base de données et les exigences matérielles PCB.", "Çevik Geliştirme & Üretim": "Développement agile et production", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "Nous concrétisons les logiciels web et mobiles, les services API et les prototypes embarqués/électroniques grâce à des sprints transparents et des tests continus.", "Yayın, Ölçekleme & 7/24 Destek": "Déploiement, montée en charge et assistance 24 h/24", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "Nous faisons évoluer votre projet en continu grâce à l’infrastructure cloud, aux publications sur les stores, aux contrôles de cybersécurité et à une maintenance et une assistance durables.", "Tamamlanan Proje": "Projets réalisés", "Kurumsal İş Ortağı": "Partenaires entreprises", "Teknik Operasyon & Destek": "Opérations techniques et assistance", "Projenizi birlikte hayata geçirelim": "Donnons vie ensemble à votre projet", "Ad Soyad *": "Nom complet *", "E-Posta": "E-mail", "Şirket / Kurum": "Entreprise / organisation", "Hizmet Alanı": "Domaine de service", "Proje Özeti *": "Résumé du projet *", "Teklif & Danışmanlık Talep Et": "Demander un devis et un conseil", "Yazılım": "Logiciel", "Mühendislik": "Ingénierie", "Kurumsal": "Entreprise", "İletişim & Teklif Al": "Contact et devis"}, "ru": {"GNS Teknoloji • Yazılım, Mobil, PCB & Gömülü Sistemler": "Технологии GNS • ПО, мобильные решения, PCB и встраиваемые системы", "Teknolojiler": "Технологии", "Teklif Al": "Запросить предложение", "Geleceği Tasarlıyoruz": "Создаём будущее", "Çözümler": "Решения", "Teknoloji Yığını": "Стек технологий", "Sektörler": "Отрасли", "Süreç": "Процесс", "Neden gnstechs?": "Почему gnstechs?", "Multidisipliner Teknoloji & Mühendislik Girişimi": "Междисциплинарная технологическая и инженерная инициатива", "Geleceği Tasarlıyoruz:": "Создаём будущее:", "Yazılımdan Donanıma": "От программного обеспечения до оборудования", "Uçtan Uca Teknoloji": "Комплексные технологические решения", "Her ölçekteki işletme için ölçeklenebilir": "Масштабируемые решения для компаний любого размера", "web, mobil (iOS/Android), ERP & SaaS yazılımları": "веб-, мобильное ПО (iOS/Android), ERP и SaaS", "geliştiriyor; çok katlı": "разрабатываем; многослойные", "PCB devre kartı tasarımı, gömülü sistemler": "проектирование печатных плат PCB и встраиваемые системы", "ve yapay zeka danışmanlığı": "и консалтинг по ИИ", "ile fikirden üretime anahtar teslim çözümler sunuyoruz.": "и предлагаем готовые решения от идеи до производства.", "Sistem Sürekliliği": "Доступность системы", "7/24 Aktif": "Работаем 24/7", "Donanım & Yazılım": "Аппаратное и программное обеспечение", "Tam Entegrasyon": "Полная интеграция", "İyi Performans & Hız": "Высокая производительность и скорость", "Anlık Veri Senkronizasyonu": "Синхронизация данных в реальном времени", "Yüksek Siber Güvenlik": "Высокий уровень кибербезопасности", "Şifreli & Güvenli Mimari": "Зашифрованная и безопасная архитектура", "7/24 Online Destek": "Онлайн-поддержка 24/7", "Kesintisiz Teknik Operasyon": "Непрерывная техническая поддержка", "Uzun Yıllar Garanti": "Долгосрочная гарантия", "Hassas & Minimalist Tasarım": "Точный и минималистичный дизайн", "Çözümlerimiz": "Наши решения", "Başarı odaklı, yenilikçi ve ölçeklenebilir teknoloji hizmetleri": "Инновационные и масштабируемые технологические услуги, ориентированные на результат", "Web • ERP • SaaS": "Веб • ERP • SaaS", "Yazılım Hizmetleri & Kurumsal Sistemler": "Программные услуги и корпоративные системы", "Modern web yazılımları, çok kiracılı (multi-tenant) SaaS platformları, özel ERP/CRM sistemleri, stok ve üretim takibi ile uçtan uca API & bulut entegrasyonları geliştiriyoruz.": "Мы разрабатываем современные веб-приложения, SaaS-платформы с поддержкой нескольких арендаторов, индивидуальные ERP/CRM-системы, учет запасов и производства, а также сквозные интеграции API и облака.", "Mobil Uygulama Tasarımı & Geliştirme": "Проектирование и разработка мобильных приложений", "Native (Swift, Kotlin) ve cross-platform (Flutter, React Native) teknolojileriyle yüksek performanslı, hızlı senkronize çalışan, ödeme/harita/bildirim entegrasyonlu mobil uygulamalar.": "Высокопроизводительные мобильные приложения на Swift, Kotlin, Flutter и React Native с быстрой синхронизацией и интеграцией платежей, карт и уведомлений.", "Elektronik Cihaz Tasarımı, PCB & Gömülü Yazılım": "Проектирование электронных устройств, PCB и встроенного ПО", "Çok katlı (multi-layer) devre kartı tasarımı ve üretimi, hassas ve minimalist donanım mühendisliği, istenilen renkte üretim, uzun yıllar garantili endüstriyel tasarımlar ve IoT gömülü yazılımlar.": "Проектирование и производство многослойных плат, точная минималистичная аппаратная инженерия, изготовление в нужном цвете, промышленные конструкции с долгосрочной гарантией и встроенное ПО IoT.", "Yapay Zeka & Teknoloji Danışmanlığı": "Консалтинг по ИИ и технологиям", "Yapay zeka destekli otomasyon, görüntü işleme, LLM entegrasyonları, veri analitiği ve işletmenizin dijital dönüşümünü hızlandıran stratejik teknoloji danışmanlığı.": "Автоматизация на базе ИИ, компьютерное зрение, интеграции LLM, аналитика данных и стратегический технологический консалтинг для ускорения цифровой трансформации бизнеса.", "Güvenlik Sistemleri": "Системы безопасности", "Yüksek çözünürlüklü IP kamera sistemleri, yapay zeka destekli plaka tanıma (PTS/LPR), hız radar sistemleri, şehir trafik güvenlik sistemleri ve gelişmiş yüz tanıma çözümleriyle 7/24 proaktif koruma.": "Круглосуточная проактивная защита с помощью IP-камер высокого разрешения, распознавания номеров на базе ИИ, радаров скорости, городских систем безопасности дорожного движения и распознавания лиц.", "Saha Çözümleri": "Полевые решения", "Zorlu saha koşullarına uygun alçak gerilim enerji altyapıları, yüksek hızlı fiber optik hatlar, uzun menzilli kablosuz ağ sistemleri ve uçtan uca yönetilebilir kurumsal network çözümleri.": "Низковольтная энергетическая инфраструктура для сложных условий, высокоскоростные оптоволоконные линии, дальнобойные беспроводные сети и полностью управляемые корпоративные сетевые решения.", "Modern yazılım, bulut ve donanım teknolojileri": "Современные технологии ПО, облака и оборудования", "Projelerinizi güncel, güvenli ve sürdürülebilir endüstri standartlarıyla geliştiriyoruz.": "Мы разрабатываем ваши проекты в соответствии с современными, безопасными и устойчивыми отраслевыми стандартами.", "Tümü": "Все", "Frontend & UI/UX": "Frontend и UI/UX", "Backend & DB": "Backend и базы данных", "Mobil (iOS & Android)": "Мобильные (iOS и Android)", "Donanım & PCB": "Оборудование и PCB", "ERP, SaaS & Cloud": "ERP, SaaS и облако", "Çalışma Sürecimiz": "Наш процесс", "Fikirden ölçeklenebilir ürüne 3 net adım": "3 четких шага от идеи до масштабируемого продукта", "Analiz & Mimari Tasarım": "Анализ и проектирование архитектуры", "İş hedeflerinizi, kullanıcı deneyimini (UI/UX), veritabanı şemasını veya PCB donanım gereksinimlerini en ince ayrıntısına kadar planlıyoruz.": "Мы детально планируем бизнес-цели, пользовательский опыт, схему базы данных и требования к аппаратной части PCB.", "Çevik Geliştirme & Üretim": "Гибкая разработка и производство", "Web/mobil yazılımları, API servislerini ve gömülü/elektronik prototipleri şeffaf sprintler ve sürekli test süreçleriyle hayata geçiriyoruz.": "Мы создаем веб-/мобильное ПО, API-сервисы и встроенные/электронные прототипы с помощью прозрачных спринтов и непрерывного тестирования.", "Yayın, Ölçekleme & 7/24 Destek": "Запуск, масштабирование и поддержка 24/7", "Bulut altyapısı, mağaza yayınları, siber güvenlik kontrolleri ve uzun yıllar garantili bakım/destek ile projenizi kesintisiz büyütüyoruz.": "Мы обеспечиваем непрерывное развитие проекта благодаря облачной инфраструктуре, публикациям в магазинах приложений, проверкам кибербезопасности и долгосрочному обслуживанию.", "Tamamlanan Proje": "Завершенные проекты", "Kurumsal İş Ortağı": "Корпоративные партнеры", "Teknik Operasyon & Destek": "Техническая эксплуатация и поддержка", "Projenizi birlikte hayata geçirelim": "Давайте воплотим ваш проект в жизнь", "Ad Soyad *": "ФИО *", "E-Posta": "Электронная почта", "Şirket / Kurum": "Компания / организация", "Hizmet Alanı": "Направление услуги", "Proje Özeti *": "Краткое описание проекта *", "Teklif & Danışmanlık Talep Et": "Запросить предложение и консультацию", "Yazılım": "Программное обеспечение", "Mühendislik": "Инженерия", "Kurumsal": "Корпоративный", "İletişim & Teklif Al": "Контакты и запрос предложения"}};
+const gnsOriginalNodes = [];
+function gnsTranslateStatic(lang) {
+  const dict = gnsStaticTranslations[lang] || {};
+  if (!gnsOriginalNodes.length) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node; while ((node = walker.nextNode())) {
+      const value = node.nodeValue; if (value && value.trim() && !node.parentElement.closest('[data-i18n]')) gnsOriginalNodes.push({node, original:value});
+    }
+  }
+  for (const item of gnsOriginalNodes) {
+    if (!item.node.isConnected) continue;
+    const trimmed = item.original.trim();
+    if (dict[trimmed]) item.node.nodeValue = item.original.replace(trimmed, dict[trimmed]);
+    else item.node.nodeValue = item.original;
+  }
+  const attrs = {
+    fullName: {placeholder:{en:'Your full name',ar:'اسمك الكامل',de:'Ihr vollständiger Name',es:'Su nombre completo',fr:'Votre nom complet',ru:'Ваше полное имя'}},
+    company: {placeholder:{en:'Company name',ar:'اسم الشركة',de:'Firmenname',es:'Nombre de la empresa',fr:'Nom de l’entreprise',ru:'Название компании'}},
+    message: {placeholder:{en:'Briefly describe your project and goals...',ar:'يرجى وصف مشروعك وأهدافك بإيجاز...',de:'Beschreiben Sie Ihr Projekt und Ihre Ziele kurz...',es:'Describa brevemente su proyecto y sus objetivos...',fr:'Décrivez brièvement votre projet et vos objectifs...',ru:'Кратко расскажите о проекте и его целях...'}}
+  };
+  for (const [id, fields] of Object.entries(attrs)) { const el=document.getElementById(id); if(el) for(const [attr,values] of Object.entries(fields)) el.setAttribute(attr, values[lang] || (lang==='tr' ? ({fullName:'Adınız Soyadınız',company:'Şirket Adı',message:'Projenizden ve hedeflerinizden kısaca bahsedin...'}[id]) : el.getAttribute(attr))); }
+  const service = document.getElementById('service');
+  if(service) { const options = {
+    en:['Web Software / ERP / SaaS','Mobile App (iOS & Android)','Electronic Device & PCB Design','AI & Technology Consulting','Security Systems (LPR & Radar)','Field Solutions & Networking'],
+    ar:['برمجيات الويب / ERP / SaaS','تطبيقات الهاتف (iOS وAndroid)','تصميم الأجهزة الإلكترونية وPCB','استشارات الذكاء الاصطناعي والتقنية','أنظمة الأمن (التعرف على اللوحات والرادار)','الحلول الميدانية والشبكات'],
+    de:['Websoftware / ERP / SaaS','Mobile App (iOS & Android)','Elektronikgeräte- & PCB-Design','KI- & Technologieberatung','Sicherheitssysteme (Kennzeichen & Radar)','Vor-Ort-Lösungen & Netzwerke'],
+    es:['Software web / ERP / SaaS','Aplicación móvil (iOS y Android)','Diseño de dispositivos electrónicos y PCB','Consultoría de IA y tecnología','Sistemas de seguridad (matrículas y radar)','Soluciones de campo y redes'],
+    fr:['Logiciel web / ERP / SaaS','Application mobile (iOS et Android)','Conception d’appareils électroniques et PCB','Conseil en IA et technologie','Systèmes de sécurité (plaques et radar)','Solutions terrain et réseaux'],
+    ru:['Веб-разработка / ERP / SaaS','Мобильное приложение (iOS и Android)','Проектирование электронных устройств и PCB','Консалтинг по ИИ и технологиям','Системы безопасности (номера и радар)','Полевые решения и сети']
+  }; const values=options[lang]; if(values) [...service.options].forEach((o,i)=>o.textContent=values[i]); else [...service.options].forEach(o=>o.textContent=o.value); }
+  document.title = ({tr:'gnstechs (GNS Teknoloji) | Geleceği Tasarlıyoruz',en:'gnstechs (GNS Technology) | Designing the Future',ar:'gnstechs (GNS Technology) | نصمم المستقبل',de:'gnstechs (GNS Technologie) | Wir gestalten die Zukunft',es:'gnstechs (GNS Tecnología) | Diseñamos el futuro',fr:'gnstechs (GNS Technologie) | Nous concevons l’avenir',ru:'gnstechs (GNS Технологии) | Создаём будущее'})[lang] || 'gnstechs | GNS Teknoloji';
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+}
+// Replace the original language function with a version that preserves icons and localizes all static copy.
+const gnsBaseApplyLanguage = applyLanguage;
+applyLanguage = function(lang) {
+  const dict=translations[lang] || translations.tr;
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const key=el.getAttribute('data-i18n'); if(dict[key]) { const textNode=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE && n.nodeValue.trim()); if(textNode) textNode.nodeValue='\n                            '+dict[key]+'\n                        '; else el.insertBefore(document.createTextNode(dict[key]),el.firstChild); }});
+  if(langSelectDesktop) langSelectDesktop.value=lang; if(langSelectMobile) langSelectMobile.value=lang;
+  try{localStorage.setItem('gnstechs_lang',lang)}catch(_){}
+  gnsTranslateStatic(lang);
+  renderStack('all');
+};
+// Replace stack data labels/descriptions with language-aware values while retaining technology names.
+const gnsStackTranslations = {
+ en:[['Frontend','High-performance modern web interfaces with SSR/SSG support.'],['UI / UX','Type-safe code and design systems compatible with all devices.'],['Backend','Microservices, REST/GraphQL APIs and AI services.'],['Database','Relational data integrity, high-speed caching and scaling.'],['Cross-Platform','Smooth mobile experiences for iOS and Android from one codebase.'],['Native Mobile','Hardware-focused, highly secure native mobile applications.'],['Hardware','Multilayer electronic circuit-board design and manufacturing.'],['Embedded','Embedded C/C++, IoT sensor networks and MQTT/BLE/LoRaWAN communication.'],['Enterprise','Modular cloud software for production, inventory, finance and customer management.'],['Cloud / DevOps','CI/CD automation, container architecture and 99.9% availability.']],
+ ar:[['الواجهة الأمامية','واجهات ويب حديثة عالية الأداء تدعم SSR وSSG.'],['واجهة وتجربة المستخدم','كود آمن الأنواع وأنظمة تصميم متوافقة مع جميع الأجهزة.'],['الخلفية','خدمات مصغرة وواجهات REST/GraphQL وخدمات الذكاء الاصطناعي.'],['قواعد البيانات','سلامة البيانات العلائقية والتخزين المؤقت السريع والتوسع.'],['متعدد المنصات','تجربة هاتف سلسة لنظامي iOS وAndroid من قاعدة كود واحدة.'],['تطبيقات أصلية','تطبيقات هاتف أصلية عالية الأمان وموجهة للأجهزة.'],['الأجهزة','تصميم وتصنيع لوحات دوائر إلكترونية متعددة الطبقات.'],['الأنظمة المضمنة','Embedded C/C++ وشبكات مستشعرات IoT واتصالات MQTT/BLE/LoRaWAN.'],['المؤسسات','برمجيات سحابية معيارية للإنتاج والمخزون والمالية وإدارة العملاء.'],['السحابة وDevOps','أتمتة CI/CD وبنية الحاويات وتوافر بنسبة 99.9%.']],
+ de:[['Frontend','Moderne, leistungsstarke Weboberflächen mit SSR/SSG.'],['UI / UX','Typsicherer Code und geräteübergreifende Designsysteme.'],['Backend','Microservices, REST/GraphQL-APIs und KI-Dienste.'],['Datenbank','Relationale Datenintegrität, schnelles Caching und Skalierung.'],['Plattformübergreifend','Flüssige iOS- und Android-Erlebnisse aus einer Codebasis.'],['Native Mobile','Hardwareorientierte, sichere native Mobilanwendungen.'],['Hardware','Mehrlagiges Leiterplattendesign und Fertigung.'],['Embedded','Embedded C/C++, IoT-Sensornetze und MQTT/BLE/LoRaWAN-Kommunikation.'],['Unternehmen','Modulare Cloud-Software für Produktion, Lager, Finanzen und Kundenverwaltung.'],['Cloud / DevOps','CI/CD-Automatisierung, Containerarchitektur und 99,9 % Verfügbarkeit.']],
+ es:[['Frontend','Interfaces web modernas y de alto rendimiento con SSR/SSG.'],['UI / UX','Código con seguridad de tipos y diseños compatibles con todos los dispositivos.'],['Backend','Microservicios, API REST/GraphQL y servicios de IA.'],['Base de datos','Integridad de datos relacionales, caché rápida y escalabilidad.'],['Multiplataforma','Experiencias móviles fluidas para iOS y Android con una sola base de código.'],['Móvil nativo','Aplicaciones móviles nativas seguras y orientadas al hardware.'],['Hardware','Diseño y fabricación de placas electrónicas multicapa.'],['Embebido','Embedded C/C++, redes de sensores IoT y comunicación MQTT/BLE/LoRaWAN.'],['Empresa','Software modular en la nube para producción, inventario, finanzas y clientes.'],['Cloud / DevOps','Automatización CI/CD, contenedores y disponibilidad del 99,9 %.']],
+ fr:[['Frontend','Interfaces web modernes et performantes avec prise en charge SSR/SSG.'],['UI / UX','Code sûr en types et systèmes de conception compatibles avec tous les appareils.'],['Backend','Microservices, API REST/GraphQL et services d’IA.'],['Base de données','Intégrité relationnelle, cache rapide et évolutivité.'],['Multiplateforme','Expériences mobiles fluides iOS et Android à partir d’un seul code.'],['Mobile natif','Applications mobiles natives sécurisées et orientées matériel.'],['Matériel','Conception et fabrication de circuits imprimés multicouches.'],['Embarqué','Embedded C/C++, réseaux de capteurs IoT et communications MQTT/BLE/LoRaWAN.'],['Entreprise','Logiciels cloud modulaires pour production, stocks, finances et clients.'],['Cloud / DevOps','Automatisation CI/CD, conteneurs et disponibilité de 99,9 %.']],
+ ru:[['Frontend','Современные высокопроизводительные веб-интерфейсы с SSR/SSG.'],['UI / UX','Типобезопасный код и дизайн-системы для всех устройств.'],['Backend','Микросервисы, REST/GraphQL API и сервисы ИИ.'],['База данных','Целостность реляционных данных, быстрое кэширование и масштабирование.'],['Кроссплатформенный','Плавная работа на iOS и Android на единой кодовой базе.'],['Нативные приложения','Безопасные нативные мобильные приложения с доступом к оборудованию.'],['Оборудование','Проектирование и производство многослойных печатных плат.'],['Встроенные системы','Embedded C/C++, сети IoT-датчиков и связь MQTT/BLE/LoRaWAN.'],['Корпоративный','Модульное облачное ПО для производства, запасов, финансов и клиентов.'],['Cloud / DevOps','Автоматизация CI/CD, контейнерная архитектура и доступность 99,9 %.']]
+};
+const gnsStackOriginal = stackItems.map(x=>({tag:x.tag,desc:x.desc}));
+const gnsRenderStack = renderStack;
+renderStack = function(filter='all'){ const idx=({frontend:[0,1],backend:[2,3],mobile:[4,5],hardware:[6,7],erp:[8,9]}); const selected=filter==='all'?stackItems:stackItems.filter(x=>x.cat===filter); const pairs=gnsStackTranslations[document.documentElement.lang]; if(pairs){ selected.forEach(item=>{const i=stackItems.indexOf(item); item.tag=pairs[i][0]; item.desc=pairs[i][1];}); } else selected.forEach(item=>{const i=stackItems.indexOf(item); item.tag=gnsStackOriginal[i].tag; item.desc=gnsStackOriginal[i].desc;}); gnsRenderStack(filter); };
+// Re-apply after all initial page elements and stack cards are ready.
+const gnsInitialLang = (()=>{try{return localStorage.getItem('gnstechs_lang')||'tr'}catch(_){return 'tr'}})();
+applyLanguage(gnsInitialLang);
+</script>
+
+</body>
+</html>
