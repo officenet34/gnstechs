@@ -1,11 +1,23 @@
-# gnstechs — static landing (nginx)
-FROM nginx:1.27-alpine
+# gnstechs.com — Next.js (Family247 web ile aynı model, port 3000)
+FROM node:22-alpine
 
-# SPA / tek sayfa: index.html kökte
-COPY index.html /usr/share/nginx/html/index.html
-COPY Gemini_Generated_Image_8314f1bf02dc5913.jpeg /usr/share/nginx/html/Gemini_Generated_Image_8314f1bf02dc5913.jpeg
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /app
 
-EXPOSE 80
+RUN addgroup -S app && adduser -S app -G app
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY package.json ./
+RUN npm install
+
+COPY . .
+RUN npm run build && chown -R app:app /app
+
+USER app
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
+ENV NEXT_TELEMETRY_DISABLED=1
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
